@@ -1,0 +1,19 @@
+[package]
+name = "discordbridge"
+description = "Independent Rust/WASM Minecraft-to-Discord bridge plugin for BeichenMC using manifest-gated HTTP egress."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+beichen-plugin-bindings.workspace = true
+beichen-plugin-fmt.workspace = true
+discordbridge-core = { path = "../core" }
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true

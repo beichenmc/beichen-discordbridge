@@ -1,0 +1,12 @@
+[package]
+name = "discordbridge-core"
+description = "Pure-Rust Discord webhook payload builder, mention sanitizer, rate-limit parser, polling response parser, and account-link store for beichen-discordbridge."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true

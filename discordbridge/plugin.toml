@@ -1,0 +1,36 @@
+# beichen-discordbridge — Minecraft <-> Discord bridge via manifest-gated HTTP egress.
+# Config: plugins/discordbridge/config.yml, links: plugins/discordbridge/links.yml
+
+[[command]]
+name = "discord"
+sub = [
+  { path = "link" },
+  { path = "linked", args = [{ name = "player", type = "word" }] },
+  { path = "unlink" },
+  { path = "reload" },
+  { path = "broadcast", args = [{ name = "message", type = "greedy" }] },
+]
+
+[command-permissions]
+"discord" = "discordbridge.use"
+"discord link" = "discordbridge.link"
+"discord linked" = "discordbridge.linked"
+"discord unlink" = "discordbridge.unlink"
+"discord reload" = ["discordbridge.admin", "discordbridge.reload"]
+"discord broadcast" = ["discordbridge.admin", "discordbridge.broadcast"]
+
+[permissions]
+"discordbridge.use" = "true"
+"discordbridge.link" = "true"
+"discordbridge.linked" = "true"
+"discordbridge.unlink" = "true"
+"discordbridge.admin" = "op"
+"discordbridge.reload" = "op"
+"discordbridge.broadcast" = "op"
+
+[egress]
+allow-hosts = ["discord.com", "discordapp.com"]
+
+[limits]
+memory_mib = 32
+call_budget_ms = 25
