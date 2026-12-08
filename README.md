@@ -2,7 +2,7 @@
 
 Independent Rust/WASM Minecraft-to-Discord bridge plugin for BeichenMC with DiscordSRV-compatible chat/event relay, optional Discord-to-Minecraft polling, and account linking via manifest-gated `[egress]` HTTP.
 
-Target runtime: **BeichenMC `v0.2.0-mc26.3`** (`beichenmc:plugin@0.14.0` / `wasm32-wasip2`).
+Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` / `wasm32-wasip2`).
 
 ## Features
 
