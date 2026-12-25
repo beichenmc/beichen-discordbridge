@@ -1,45 +1,31 @@
-# beichen-discordbridge
+# Beichen DiscordBridge
 
-Independent Rust/WASM Minecraft-to-Discord bridge plugin for BeichenMC with DiscordSRV-compatible chat/event relay, optional Discord-to-Minecraft polling, and account linking via manifest-gated `[egress]` HTTP.
+Native Blood Discord relay and account-linking plugin for BeichenMC using webhooks and verification codes.
 
-Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` / `wasm32-wasip2`).
+**v1.0.0-alpha.1 · BeichenMC v1.0.0-alpha.1 · Linux x86_64 · MIT**
 
-## Features
+Relays chat, join, quit, death, and server-start events via configured webhooks and manages player-to-Discord account links with expiring verification codes.
 
-- **Manifest-Gated Non-Blocking HTTP**: declares `[egress] allow-hosts = ["discord.com", "discordapp.com"]` and uses `egress::http_post` / `egress::http_deliver` / `egress::take_http_outcomes` off the tick thread. Bot tokens and webhook URLs are never logged.
-- **Minecraft → Discord Webhook Relay**: relays chat, player join, player quit, death, advancement, and server start/stop events with customizable UUID-based avatar URLs, sanitized `@everyone` / `@here` / role / user mentions, and `"allowed_mentions": {"parse": []}`.
-- **Optional Discord → Minecraft Polling Bridge**: when `polling.enabled`, `bot-token`, and `channel-id` are configured in `plugins/discordbridge/config.yml`, polls `GET /api/v10/channels/{id}/messages?after={last_id}` on a configurable interval (default 4s), respects `Retry-After` / `X-RateLimit-Remaining` / `X-RateLimit-Reset-After` headers, escapes MiniMessage tags in inbound text, and stops the timer completely when disabled.
-- **Account Linking**: `/discord link` generates an expiring 6-digit one-time code stored in `plugins/discordbridge/links.yml`, `/discord linked [player]`, `/discord unlink`, `/discord reload`, and `/discord broadcast <message>`.
+Commands: `/discord [status|link|verify <code> <discord_id>|confirm <player> <discord_id>|linked [player]|unlink|webhook <url|clear>|broadcast <message...>|reload]`.
 
-## Commands & Permissions
+Native package: `xb_discordbridge` (live-reloadable, `caps: []`).
 
-| Command | Permission | Description |
-|---|---|---|
-| `/discord link` | `discordbridge.link` | Generate a 6-digit one-time account link code |
-| `/discord linked [player]` | `discordbridge.linked` | Check Discord link status |
-| `/discord unlink` | `discordbridge.unlink` | Unlink your Discord account |
-| `/discord reload` | `discordbridge.reload` / `discordbridge.admin` | Reload `config.yml` and `links.yml` |
-| `/discord broadcast <msg>` | `discordbridge.broadcast` / `discordbridge.admin` | Send a manual embed broadcast to Discord |
+## Install
 
-## Build & Test
+Download `xb_discordbridge.so` and `SHA256SUMS` from the [alpha release](https://github.com/beichenmc/beichen-discordbridge/releases/tag/v1.0.0-alpha.1). Run `sha256sum -c SHA256SUMS` in the download directory. With the server stopped, copy the verified libraries into `plugins/` and start BeichenMC with `--plugin-dir ./plugins`. Replace files with the same names rather than loading duplicate copies.
 
-```bash
-rustup target add wasm32-wasip2
-cargo build --release -p discordbridge --target wasm32-wasip2
+Native plugins run in the server process. Only load trusted code. Back up your data and test in a separate server directory before migrating; this alpha does not guarantee feature or data compatibility with [Rust/WASM v0.5](https://github.com/beichenmc/beichen-discordbridge/tree/rust-v0.5).
+
+## Build and test
+
+Install [Blood 0.0.23](https://github.com/anomalyco/blood/releases/tag/v0.0.23), Clang 16+ and GNU binutils. From the repository root:
+
+```sh
+./build.sh
 ```
 
-Output component: `target/wasm32-wasip2/release/discordbridge.wasm` (deploy alongside `discordbridge/plugin.toml` as `discordbridge.toml`).
-
-### Host unit tests (`discordbridge-core`)
-
-```bash
-cargo test --target x86_64-pc-windows-gnu -p discordbridge-core
-```
+This checks and tests the workspace, then writes the native libraries and checksums to `dist/`. The [BeichenMC SDK snapshot](https://github.com/beichenmc/beichenmc/tree/e2c9d90a37ef1d018fd225722fb59e318aa90fee/pkg/xb_api) is included in `vendor/` with `xb_math`. No engine checkout or Rust toolchain is required.
 
 ## Interoperability Notice
 
-This is an independent Rust implementation built for BeichenMC. No upstream source code is copied or bundled. Not affiliated with or endorsed by DiscordSRV or its authors.
-
-## License
-
-MIT License (see `LICENSE`).
+This is an independent Blood implementation for BeichenMC. No third-party plugin source is bundled. Command and protocol names identify compatibility only; no affiliation or endorsement is implied.
